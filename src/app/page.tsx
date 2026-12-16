@@ -38,7 +38,7 @@ export default async function Landing({ searchParams }: { searchParams: Promise<
         {s.heroImageUrl && <img className="bg" src={s.heroImageUrl} alt="" fetchPriority="high" />}
         <svg className="glow-dots" viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice" aria-hidden>
           {Array.from({ length: 18 }, (_, i) => (
-            <circle key={i} cx={(i * 73) % 400} cy={(i * 41) % 200 + 20} r={i % 3 === 0 ? 2.2 : 1.3} fill="#f2b877" opacity={0.25 + (i % 4) * 0.12} />
+            <circle key={i} cx={(i * 73) % 400} cy={(i * 41) % 200 + 20} r={i % 3 === 0 ? 2.2 : 1.3} fill="#6fd8ef" opacity={0.25 + (i % 4) * 0.12} />
           ))}
         </svg>
         <p className="t-label upper accent">Nights at {s.cafeName}</p>

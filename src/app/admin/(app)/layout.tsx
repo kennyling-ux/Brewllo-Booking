@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   robots: { index: false },
   appleWebApp: { capable: true, title: 'Brewllo admin', statusBarStyle: 'black-translucent' },
 }
-export const viewport: Viewport = { themeColor: '#14100d' }
+export const viewport: Viewport = { themeColor: '#0b1117' }
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   await connection()

@@ -15,14 +15,14 @@ export default async function Image({ params }: { params: Promise<{ code: string
   return new ImageResponse(
     (
       <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: 72,
-        background: 'radial-gradient(circle at 85% 0%, rgba(233,167,95,0.45), rgba(20,16,13,0) 55%), linear-gradient(160deg, #2b1f17, #14100d 70%)', color: '#f6eee6' }}>
+        background: 'radial-gradient(circle at 85% 0%, rgba(60,200,230,0.45), rgba(11,17,23,0) 55%), linear-gradient(160deg, #13243a, #0b1117 70%)', color: '#e8f2f7' }}>
         <div style={{ fontSize: 40, fontWeight: 700, letterSpacing: -1 }}>Brewllo</div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-          <div style={{ fontSize: 30, color: '#e9a75f', textTransform: 'uppercase', letterSpacing: 4 }}>You&apos;re invited</div>
+          <div style={{ fontSize: 30, color: '#3cc8e6', textTransform: 'uppercase', letterSpacing: 4 }}>You&apos;re invited</div>
           <div style={{ fontSize: 76, fontWeight: 700, letterSpacing: -2, lineHeight: 1.05 }}>Join {host} at Brewllo</div>
-          <div style={{ fontSize: 44, color: '#c2b2a2' }}>{when}</div>
+          <div style={{ fontSize: 44, color: '#a7bccb' }}>{when}</div>
         </div>
-        <div style={{ fontSize: 30, color: '#c2b2a2' }}>Tap to join and pick your food and drinks</div>
+        <div style={{ fontSize: 30, color: '#a7bccb' }}>Tap to join and pick your food and drinks</div>
       </div>
     ),
     size,

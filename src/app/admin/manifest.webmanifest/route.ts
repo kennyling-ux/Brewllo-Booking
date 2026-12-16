@@ -6,8 +6,8 @@ export function GET() {
       start_url: '/admin',
       scope: '/admin',
       display: 'standalone',
-      background_color: '#14100d',
-      theme_color: '#14100d',
+      background_color: '#0b1117',
+      theme_color: '#0b1117',
       icons: [
         { src: '/admin/app-icon/192', sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
         { src: '/admin/app-icon/512', sizes: '512x512', type: 'image/png', purpose: 'any maskable' },

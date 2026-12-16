@@ -165,11 +165,11 @@ function escapeHtml(s: string) {
 }
 
 async function sendEmail(to: string, m: Message) {
-  const html = `<!doctype html><html><body style="margin:0;background:#15100c;font-family:Inter,Segoe UI,Arial,sans-serif;color:#f6eee6">
+  const html = `<!doctype html><html><body style="margin:0;background:#0b1117;font-family:Inter,Segoe UI,Arial,sans-serif;color:#e8f2f7">
   <div style="max-width:480px;margin:0 auto;padding:32px 20px">
     <div style="font-weight:600;font-size:20px;letter-spacing:-0.01em;margin-bottom:24px">Brewllo</div>
     <div style="font-size:15px;line-height:22px;white-space:pre-line">${escapeHtml(m.text)}</div>
-    ${m.cta ? `<a href="${m.cta.url}" style="display:inline-block;margin-top:24px;background:#e9a75f;color:#1a120b;text-decoration:none;font-weight:600;font-size:15px;padding:12px 20px;border-radius:12px">${escapeHtml(m.cta.label)}</a>` : ''}
+    ${m.cta ? `<a href="${m.cta.url}" style="display:inline-block;margin-top:24px;background:#3cc8e6;color:#04161c;text-decoration:none;font-weight:600;font-size:15px;padding:12px 20px;border-radius:12px">${escapeHtml(m.cta.label)}</a>` : ''}
   </div></body></html>`
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',

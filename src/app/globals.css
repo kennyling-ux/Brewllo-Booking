@@ -1,21 +1,21 @@
-/* Brewllo design system: dark-first, warm night palette. Inter, 4px spacing, 12px radius. */
+/* Brewllo design system: dark-first, cool night palette (blue / cyan). Inter, 4px spacing, 12px radius. */
 
 :root {
   color-scheme: dark;
-  --bg: #14100d;
-  --bg-raised: #191410;
-  --surface: #1f1914;
-  --surface-2: #2a221c;
-  --surface-3: #352b24;
-  --line: #3b3029;
-  --line-strong: #54463b;
-  --text: #f6eee6;
-  --muted: #c2b2a2; /* 8.9:1 on --bg */
-  --subtle: #a08d7c; /* 5.6:1 on --bg, 4.7:1 on --surface-2 */
-  --accent: #e9a75f;
-  --accent-strong: #f2b877;
-  --accent-ink: #1a120b;
-  --accent-soft: rgb(233 167 95 / 0.14);
+  --bg: #0b1117;
+  --bg-raised: #0e161d;
+  --surface: #111a23;
+  --surface-2: #17222d;
+  --surface-3: #1e2c39;
+  --line: #243443;
+  --line-strong: #35495c;
+  --text: #e8f2f7;
+  --muted: #a7bccb; /* 9.7:1 on --bg */
+  --subtle: #7f97a9; /* 6.2:1 on --bg, 5.3:1 on --surface-2 */
+  --accent: #3cc8e6;
+  --accent-strong: #6fd8ef;
+  --accent-ink: #04161c;
+  --accent-soft: rgb(60 200 230 / 0.14);
   --green: #84d6a0;
   --green-soft: rgb(132 214 160 / 0.14);
   --amber: #f2c14e;
@@ -221,7 +221,7 @@ h1, h2, h3, p { margin: 0; }
   bottom: 0;
   z-index: 20;
   padding: var(--s3) var(--pad) calc(var(--s3) + env(safe-area-inset-bottom));
-  background: linear-gradient(to top, var(--bg) calc(100% - 16px), rgb(20 16 13 / 0));
+  background: linear-gradient(to top, var(--bg) calc(100% - 16px), rgb(11 17 23 / 0));
   pointer-events: none; /* the fade lets taps through; only the buttons catch them */
 }
 .bar-inner { pointer-events: auto; max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: var(--s2); }
@@ -426,13 +426,13 @@ h1, h2, h3, p { margin: 0; }
   position: relative; overflow: hidden; border-radius: 20px; min-height: 340px;
   display: flex; flex-direction: column; justify-content: flex-end; padding: var(--s5);
   background:
-    radial-gradient(120% 80% at 80% 0%, rgb(233 167 95 / 0.35), transparent 60%),
-    radial-gradient(90% 70% at 0% 100%, rgb(160 80 40 / 0.35), transparent 60%),
-    linear-gradient(160deg, #2b1f17, #17110d 70%);
+    radial-gradient(120% 80% at 80% 0%, rgb(60 200 230 / 0.35), transparent 60%),
+    radial-gradient(90% 70% at 0% 100%, rgb(40 90 200 / 0.38), transparent 60%),
+    linear-gradient(160deg, #13243a, #0c131b 70%);
   border: 1px solid var(--line);
 }
 .hero img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.55; }
-.hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgb(20 16 13 / 0.92), rgb(20 16 13 / 0) 65%); }
+.hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgb(11 17 23 / 0.92), rgb(11 17 23 / 0) 65%); }
 .hero > * { position: relative; z-index: 1; }
 .glow-dots { position: absolute; inset: 0; z-index: 0; }
 
@@ -450,7 +450,7 @@ h1, h2, h3, p { margin: 0; }
 .admin-nav {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
   display: grid; grid-template-columns: repeat(5, 1fr);
-  background: rgb(25 20 16 / 0.96); backdrop-filter: blur(12px); border-top: 1px solid var(--line);
+  background: rgb(14 22 29 / 0.96); backdrop-filter: blur(12px); border-top: 1px solid var(--line);
   padding-bottom: env(safe-area-inset-bottom);
 }
 .admin-nav a {
@@ -483,11 +483,13 @@ h1, h2, h3, p { margin: 0; }
 @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-.enter { animation: step-in var(--med) var(--ease) both; }
-.enter-back { animation: step-back var(--med) var(--ease) both; }
-.rise { animation: rise-in var(--slow) var(--ease) both; }
-.rise-2 { animation: rise-in var(--slow) var(--ease) 60ms both; }
-.rise-3 { animation: rise-in var(--slow) var(--ease) 120ms both; }
+/* fill-mode `backwards`, not `both`: a transform kept after the animation turns the element into the
+   containing block for position:fixed children, which pins the bottom bar to the step instead of the screen. */
+.enter { animation: step-in var(--med) var(--ease) backwards; }
+.enter-back { animation: step-back var(--med) var(--ease) backwards; }
+.rise { animation: rise-in var(--slow) var(--ease) backwards; }
+.rise-2 { animation: rise-in var(--slow) var(--ease) 60ms backwards; }
+.rise-3 { animation: rise-in var(--slow) var(--ease) 120ms backwards; }
 .tick { display: inline-block; animation: tick var(--med) var(--ease) both; }
 .pop { animation: pop 400ms var(--ease) both; }
 .live-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--green); animation: pulse 2s ease-in-out infinite; }
