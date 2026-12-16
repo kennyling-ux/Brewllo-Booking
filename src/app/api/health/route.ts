@@ -1,5 +1,5 @@
 import { connection } from 'next/server'
-import { sql } from '@/lib/db'
+import { databaseUrl, sql } from '@/lib/db'
 
 /**
  * Setup check: which settings the server can see, and whether the database answers.
@@ -7,13 +7,13 @@ import { sql } from '@/lib/db'
  */
 export async function GET() {
   await connection()
-  const raw = process.env.DATABASE_URL
+  const raw = databaseUrl()
   let target: { host?: string; port?: string; problem?: string } = {}
   if (raw) {
     try {
       const u = new URL(raw)
       target = { host: u.hostname, port: u.port || '5432' }
-      if (raw.includes('[YOUR-PASSWORD]')) target.problem = 'The [YOUR-PASSWORD] placeholder is still in DATABASE_URL.'
+      if ((process.env.DATABASE_URL || process.env.POSTGRES_URL || '').includes('[YOUR-PASSWORD]')) target.problem = 'The [YOUR-PASSWORD] placeholder is still in DATABASE_URL.'
       else if (u.hostname.startsWith('db.')) target.problem = 'This is the direct connection. Use the Transaction pooler string (port 6543) instead.'
     } catch {
       target = { problem: 'DATABASE_URL is not a valid URL. If the password has symbols like @ # / ?, reset it in Supabase to letters and numbers only.' }
@@ -38,6 +38,7 @@ export async function GET() {
       databaseTarget: target,
       env: {
         DATABASE_URL: set('DATABASE_URL'),
+        POSTGRES_URL: set('POSTGRES_URL'),
         NEXT_PUBLIC_SUPABASE_URL: set('NEXT_PUBLIC_SUPABASE_URL'),
         NEXT_PUBLIC_SUPABASE_ANON_KEY: set('NEXT_PUBLIC_SUPABASE_ANON_KEY'),
         ADMIN_EMAILS: set('ADMIN_EMAILS'),

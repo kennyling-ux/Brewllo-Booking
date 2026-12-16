@@ -4,9 +4,25 @@ import postgres from 'postgres'
 type Sql = postgres.Sql<Record<string, never>>
 const g = globalThis as unknown as { __brewlloSql?: Sql }
 
+/**
+ * DATABASE_URL, or POSTGRES_URL when the database is linked through Supabase's Vercel integration
+ * (its transaction-pooler string). Pooler hint params that Postgres would reject are dropped.
+ */
+export function databaseUrl(): string | undefined {
+  const raw = process.env.DATABASE_URL || process.env.POSTGRES_URL
+  if (!raw) return undefined
+  try {
+    const u = new URL(raw)
+    for (const k of ['supa', 'pgbouncer', 'connection_limit']) u.searchParams.delete(k)
+    return u.toString()
+  } catch {
+    return raw
+  }
+}
+
 function create(): Sql {
-  const url = process.env.DATABASE_URL
-  if (!url) throw new Error('DATABASE_URL is not set. See README > Setup.')
+  const url = databaseUrl()
+  if (!url) throw new Error('DATABASE_URL (or POSTGRES_URL) is not set. See README > Go live.')
   return postgres(url, {
     // Supabase's transaction pooler (port 6543) doesn't support prepared statements.
     prepare: false,
