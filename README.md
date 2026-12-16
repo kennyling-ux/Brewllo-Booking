@@ -1,4 +1,4 @@
-# brewllo-booking
+# Brewllo-Booking
 
 The Brewllo night booking web app. A host books a table, group or catering in under a minute, then
 shares one invite link. Friends join and pick their own food and drinks, everyone sees a live
@@ -33,7 +33,7 @@ is a setting in **Admin > Settings**, not code.
 ## Project structure
 
 ```
-brewllo-booking/
+Brewllo-Booking/
 ├── src/
 │   ├── app/                 routes (public pages, admin, API)
 │   │   ├── actions.ts       public server actions (token-checked)
