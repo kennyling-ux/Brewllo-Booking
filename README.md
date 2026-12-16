@@ -80,6 +80,15 @@ node tests/e2e/smoke.mjs                   # needs the app running and Playwrigh
 node tests/e2e/admin.mjs                   # owner admin (with ADMIN_DEV_BYPASS=1)
 ```
 
+## Current setup
+
+- **Database:** schema and starter menu are applied to the *Brewllo Online Order* Supabase project
+  (Singapore), alongside the online-order tables. Step 1 below is already done.
+- **Vercel:** project `brewllo-booking`, linked to this repo. Until the app is merged into `main`,
+  set Settings > Git > Production Branch to the branch that holds it, or merge it.
+- **Testing payments on a preview:** add `HITPAY_MOCK=1` to the *Preview* environment only, to use
+  the built-in test checkout. It is ignored on production.
+
 ## Go live (about an hour)
 
 1. **Supabase.** Create a project in Singapore (`ap-southeast-1`). In the SQL editor run
