@@ -211,7 +211,7 @@ create index if not exists audit_log_booking_idx on audit_log (booking_id, creat
 -- ---------------------------------------------------------------------------
 -- updated_at triggers
 -- ---------------------------------------------------------------------------
-create or replace function touch_updated_at() returns trigger language plpgsql as $$
+create or replace function touch_updated_at() returns trigger language plpgsql set search_path = public as $$
 begin
   new.updated_at := now();
   return new;
@@ -242,7 +242,7 @@ create or replace function hold_seats(
   p_total_seats int,
   p_groups_per_night int,
   p_exclude_booking uuid default null
-) returns text language plpgsql as $$
+) returns text language plpgsql set search_path = public as $$
 declare
   v_peak int;
   v_groups int;
@@ -291,7 +291,7 @@ end $$;
 -- The ping carries no personal data; open pages refetch through the server.
 -- (Only on Supabase, where the realtime schema exists.)
 -- ---------------------------------------------------------------------------
-create or replace function notify_booking_change() returns trigger language plpgsql security definer as $$
+create or replace function notify_booking_change() returns trigger language plpgsql security definer set search_path = public as $$
 declare
   v_booking uuid;
   v_code text;
@@ -315,7 +315,7 @@ drop trigger if exists guest_items_live on guest_items;
 create trigger guest_items_live after insert or update or delete on guest_items
   for each row execute function notify_booking_change();
 
-create or replace function notify_booking_row_change() returns trigger language plpgsql security definer as $$
+create or replace function notify_booking_row_change() returns trigger language plpgsql security definer set search_path = public as $$
 begin
   if exists (select 1 from pg_namespace where nspname = 'realtime') then
     begin
@@ -343,3 +343,13 @@ begin
 end $$;
 
 revoke execute on function hold_seats(date, timestamptz, timestamptz, int, boolean, int, int, uuid) from public;
+revoke execute on function notify_booking_change() from public;
+revoke execute on function notify_booking_row_change() from public;
+do $$
+begin
+  if exists (select 1 from pg_roles where rolname = 'anon') then
+    revoke execute on function hold_seats(date, timestamptz, timestamptz, int, boolean, int, int, uuid) from anon, authenticated;
+    revoke execute on function notify_booking_change() from anon, authenticated;
+    revoke execute on function notify_booking_row_change() from anon, authenticated;
+  end if;
+end $$;
